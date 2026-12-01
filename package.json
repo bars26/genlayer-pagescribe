@@ -1,0 +1,8 @@
+{
+  "name": "genlayer-pagescribe",
+  "type": "module",
+  "private": true,
+  "devDependencies": {
+    "genlayer-js": "2.0.0"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "PageScribe",
+  "short_name": "PageScribe",
+  "description": "Paid transcriptions of manuscript pages, checked against the scan by GenLayer validators",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#EFF2EF",
+  "theme_color": "#EFF2EF",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

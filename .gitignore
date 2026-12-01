@@ -1,0 +1,14 @@
+node_modules/
+.venv/
+__pycache__/
+.env*
+.vercel
+.next/
+next-env.d.ts
+*.tsbuildinfo
+.pytest_cache/
+artifacts/
+# early trials and the old single-reading smoke test
+spike/
+scripts/smoke.mjs
+docs/smoke-run.json

@@ -1,0 +1,256 @@
+{
+ "contract": "0x2095dFAaCb4A76709023F69995EAF79e38D44eB3",
+ "steps": {
+  "fund the throwaway accounts": true,
+  "deposit: archive": "1000000000000000000",
+  "deposit: transcriber": "1000000000000000000",
+  "deposit: challenger": "1000000000000000000",
+  "job": "job_0",
+  "page: Dimsdale": "page_0",
+  "page: Brocklesby": "page_1",
+  "the client cannot take their own page": "The client cannot transcribe their own pages",
+  "books: two pages escrowed": true,
+  "take Brocklesby": "2026-12-01T13:03:19",
+  "submit an unrelated text": "339f0bf8c4b1b9c51fb9003f8981c3133e76d2df13dabae46c36e19f69aabe86",
+  "unrelated text: check 1": "{\"state\": \"ok\", \"verdict\": \"FAIL\", \"score\": 82}",
+  "the unrelated text fails": true,
+  "submit the careful Brocklesby text": "3e1b5f2d747b4c5f2a9e3e942ca910229c6f126db872d33dce593f3fa6a48552",
+  "check it against another scan": "{\"state\": \"different_file\"}",
+  "the other scan is refused": true,
+  "careful Brocklesby text: check 1": "{\"state\": \"ok\", \"verdict\": \"PASS\", \"score\": 963}",
+  "the careful text passes": true,
+  "take Dimsdale": "2026-12-01T13:06:38",
+  "submit a text saying £280": "1bcf63d0950059a9643f197e274a793ec10195e1604be0f619cc18e162b61126",
+  "£280 text: check 1": "{\"state\": \"ok\", \"verdict\": \"PASS\", \"score\": 816}",
+  "the page check misses one wrong digit": true,
+  "it cannot be paid out yet": "The dispute window is still open",
+  "correct £280 to £250 (1)": "{\"state\": \"ok\", \"dispute\": \"dispute_0\", \"verdict\": \"NEW\"}",
+  "correct £280 to £250 (1): ruling": {
+   "id": "dispute_0",
+   "page_id": "page_0",
+   "challenger": "0x96861A8bE91E61fA7FD9dBb8265f18882EE7b785",
+   "box": [
+    120,
+    525,
+    1030,
+    150
+   ],
+   "old": "for the sum of £280 payable ten Days",
+   "new": "for the sum of £250 payable ten Days",
+   "stake": "10000000000000000",
+   "state": "pending",
+   "contest_until": "2026-12-01T10:39:09",
+   "ruling": {
+    "cutout": "bd8397d295b139156623f3c3298205f2b1a01ea1a48bc6971122bd3e6df40ecb",
+    "readings": [
+     "enclose a Draught for the sum of £250 \npayable ten Days after sight & shall be",
+     "Money you have occasion for; therefore\nenclose a Draught for the sum of £250\npayable ten Days after sight & shall be\nbe very easy about taking a proper"
+    ],
+    "scores": [
+     965,
+     1000,
+     965,
+     1000
+    ],
+    "state": "ok",
+    "verdict": "NEW"
+   },
+   "second": null,
+   "at": "2026-12-01T10:09:09"
+  },
+  "correction 1 is not lost": true,
+  "the correction wins": true,
+  "books: correction pending": true
+ },
+ "log": [
+  {
+   "who": "archive",
+   "call": "deposit()",
+   "value": "1",
+   "hash": "0xeb2f481ca6f9a16f8e3b5b203e9243ae2f085b2fdb8b6a5a8d940642f374b48d",
+   "status": "ACCEPTED",
+   "exec": "SUCCESS",
+   "returned": "1000000000000000000"
+  },
+  {
+   "who": "transcriber",
+   "call": "deposit()",
+   "value": "1",
+   "hash": "0x5471df5ad0d802b8a49ce91ca9890ca190882629f7e3c9a3b0599d811a6fd8ac",
+   "status": "ACCEPTED",
+   "exec": "SUCCESS",
+   "returned": "1000000000000000000"
+  },
+  {
+   "who": "challenger",
+   "call": "deposit()",
+   "value": "1",
+   "hash": "0xbd0654e91b6f5d32064f60c181e62ce095b0b2d0608667a67a78d9c4a3e65099",
+   "status": "ACCEPTED",
+   "exec": "SUCCESS",
+   "returned": "1000000000000000000"
+  },
+  {
+   "who": "archive",
+   "call": "create_job(\"Letters of English physicians, 1746 to 1777\", 0.1 GEN, 0.1 GEN, 0.01 GEN, 180, 60, 30)",
+   "value": "0",
+   "hash": "0xdd29459824390459941551d6e4cb79667e6faff8e06b6e5db6204d209084936f",
+   "status": "ACCEPTED",
+   "exec": "SUCCESS",
+   "returned": "job_0"
+  },
+  {
+   "who": "archive",
+   "call": "add_page(\"job_0\", \"https://pagescribe-scans.vercel.app/pages/dimsdale.png\", \"575bddc820b7cfd7714d5d0e89a0bd0a7f94ac49108bc7afda997fef7af, \"Thomas Dimsdale, 28 June 1777\")",
+   "value": "0",
+   "hash": "0x52aca11934523870471f8ce19bb1098830ef0631335bb03e3e293616432608c3",
+   "status": "ACCEPTED",
+   "exec": "SUCCESS",
+   "returned": "page_0"
+  },
+  {
+   "who": "archive",
+   "call": "add_page(\"job_0\", \"https://pagescribe-scans.vercel.app/pages/brocklesby.png\", \"66d75e74cfc1f5a29efa5966fa4dd1acf03035f7d507f29ce7ece7138a0, \"Richard Brocklesby, 14 January 1746/7\")",
+   "value": "0",
+   "hash": "0xba7e115bbf5182222daac2fcd4e41a14fc965cb56178ffa6ead6241bedc1b4b8",
+   "status": "ACCEPTED",
+   "exec": "SUCCESS",
+   "returned": "page_1"
+  },
+  {
+   "who": "archive",
+   "call": "take(\"page_0\")",
+   "value": "0",
+   "hash": "0x616b5fcf67bbe04bc09bc42e7bd9f17c55616262e471eaffdc0b09c0b428bd42",
+   "status": "ACCEPTED",
+   "exec": "ERROR",
+   "refused": "The client cannot transcribe their own pages"
+  },
+  {
+   "who": "transcriber",
+   "call": "take(\"page_1\")",
+   "value": "0",
+   "hash": "0x9b2548645d240be22eb8e6b61b1c3ca5e6adec2e1852ea93f2af18ee15b3e048",
+   "status": "ACCEPTED",
+   "exec": "SUCCESS",
+   "returned": "2026-12-01T13:03:19"
+  },
+  {
+   "who": "transcriber",
+   "call": "submit(\"page_1\", \"Sir My Son acquainted me that You wish'd to know the origin)",
+   "value": "0",
+   "hash": "0xd315cde061d6a77a69eae48712ce511eed3961267ec12e70b4a34b8fc7a2d2ad",
+   "status": "ACCEPTED",
+   "exec": "SUCCESS",
+   "returned": "339f0bf8c4b1b9c51fb9003f8981c3133e76d2df13dabae46c36e19f69aabe86"
+  },
+  {
+   "who": "transcriber",
+   "call": "check(\"page_1\", \"\")",
+   "value": "0",
+   "hash": "0x55afb6bd86a76f34045feec3293bf561896005f1241d73b13005a3583eb13645",
+   "status": "ACCEPTED",
+   "exec": "SUCCESS",
+   "returned": "{\"state\": \"ok\", \"verdict\": \"FAIL\", \"score\": 82}"
+  },
+  {
+   "who": "transcriber",
+   "call": "submit(\"page_1\", \"But as some Authors have said that Birds in particular are )",
+   "value": "0",
+   "hash": "0x7819a2e8eac26c86ab093349a85ba52ff3413728dde4d24c124bd5e2d31aeedb",
+   "status": "ACCEPTED",
+   "exec": "SUCCESS",
+   "returned": "3e1b5f2d747b4c5f2a9e3e942ca910229c6f126db872d33dce593f3fa6a48552"
+  },
+  {
+   "who": "transcriber",
+   "call": "check(\"page_1\", \"https://pagescribe-scans.vercel.app/pages/dimsdale.png\")",
+   "value": "0",
+   "hash": "0xc786f95d081d0342eea0db0343ac50c99481cc98601322738f4c42290e0e89e3",
+   "status": "ACCEPTED",
+   "exec": "SUCCESS",
+   "returned": "{\"state\": \"different_file\"}"
+  },
+  {
+   "who": "transcriber",
+   "call": "check(\"page_1\", \"\")",
+   "value": "0",
+   "hash": "0x6e90e749727702ef215367ffa63eaa15310d16741182254a8236c23026afb80e",
+   "status": "ACCEPTED",
+   "exec": "SUCCESS",
+   "returned": "{\"state\": \"ok\", \"verdict\": \"PASS\", \"score\": 963}"
+  },
+  {
+   "who": "transcriber",
+   "call": "take(\"page_0\")",
+   "value": "0",
+   "hash": "0x81186a6073ee91145740d7a44f7a2de7a6b929d91b78a89fa8a2edbf52a9794d",
+   "status": "ACCEPTED",
+   "exec": "SUCCESS",
+   "returned": "2026-12-01T13:06:38"
+  },
+  {
+   "who": "transcriber",
+   "call": "submit(\"page_0\", \"Revd Sir The sincere disposition I feel to give every possi)",
+   "value": "0",
+   "hash": "0x08e205db7175f3218d128ad39df83b6550abbb372acd4a601816340215a0bf86",
+   "status": "ACCEPTED",
+   "exec": "SUCCESS",
+   "returned": "1bcf63d0950059a9643f197e274a793ec10195e1604be0f619cc18e162b61126"
+  },
+  {
+   "who": "transcriber",
+   "call": "check(\"page_0\", \"\")",
+   "value": "0",
+   "hash": "0xd4d948aae90af94f2f8b6023f297a75987f88340f183ae15e0b9b6d96b9eaa4c",
+   "status": "ACCEPTED",
+   "exec": "SUCCESS",
+   "returned": "{\"state\": \"ok\", \"verdict\": \"PASS\", \"score\": 816}"
+  },
+  {
+   "who": "transcriber",
+   "call": "finalize(\"page_0\")",
+   "value": "0",
+   "hash": "0xcf7db65d107a503c1193a33419b87508bbf7093158e033b95c1dc180f5a71ee7",
+   "status": "ACCEPTED",
+   "exec": "ERROR",
+   "refused": "The dispute window is still open"
+  },
+  {
+   "who": "challenger",
+   "call": "dispute(\"page_0\", \"[120,525,1030,150]\", \"for the sum of £280 payable ten Days\", \"for the sum of £250 payable ten Days\", \"\")",
+   "value": "0",
+   "hash": "0xd376b4ad6068cd6f4878802db72854f3b2ff82f14718f58490dabe7556ffaa59",
+   "status": "FINALIZED",
+   "exec": "SUCCESS",
+   "returned": "{\"state\": \"ok\", \"dispute\": \"dispute_0\", \"verdict\": \"NEW\"}"
+  },
+  {
+   "who": "transcriber",
+   "call": "second_reading(\"dispute_0\", \"[120,525,1030,150]\", \"\")",
+   "value": "0",
+   "hash": "0x5e2a15d84d0bb8ec1846acaa9904ca409e51e52a17698b3ec8c9f633e107d373",
+   "status": "ACCEPTED",
+   "exec": "ERROR"
+  }
+ ],
+ "books": [
+  {
+   "label": "two pages escrowed",
+   "held": "200000000000000000",
+   "owed": "2800000000000000000",
+   "withdrawn": "0",
+   "balance": "3000000000000000000",
+   "ok": true
+  },
+  {
+   "label": "correction pending",
+   "held": "410000000000000000",
+   "owed": "2590000000000000000",
+   "withdrawn": "0",
+   "balance": "3000000000000000000",
+   "ok": true
+  }
+ ],
+ "started": "second reading of £280"
+}
