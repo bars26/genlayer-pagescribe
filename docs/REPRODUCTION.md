@@ -2,7 +2,7 @@
 
 Run by `scripts/demo.mjs` on GenLayer Studio, with throwaway accounts and test GEN. Contract:
 [`0xa7977ab911600cfCd733B6f220800D7f443D40bE`](https://explorer-studio.genlayer.com/address/0xa7977ab911600cfCd733B6f220800D7f443D40bE). To compare its code with this repository:
-`node scripts/verify-code.mjs 0xa7977ab911600cfCd733B6f220800D7f443D40bE`. This page comes from [`demo-run.json`](demo-run.json), and every
+`node scripts/verify-code.mjs 0xa7977ab911600cfCd733B6f220800D7f443D40bE`. The run comes from [`demo-run.json`](demo-run.json), and every
 transaction the script recorded is listed below. Long arguments and readings are cut short.
 
 The £280 error was planted. The £25 attack repeats a misreading a leader's model made in an earlier test, which used one
@@ -90,3 +90,21 @@ The contract's balance must equal held plus owed. Amounts are in GEN.
 | challenger | `withdraw()` |  | SUCCESS | 960000000000000000 | [0x3981402d…](https://explorer-studio.genlayer.com/tx/0x3981402d138eee438200df142cfaafb97e8eb31ed67ece1c59ecc539bf1fea5a) |
 | archive | `create_job("Open for anyone: a letter on the bark tree, 1794", 0.1 GEN, 0.1 GEN, 0.01 GEN, 10080, 4320, 1440)` |  | SUCCESS | job_1 | [0x4302f584…](https://explorer-studio.genlayer.com/tx/0x4302f584d6c2b855fe93f763a5a22ec51e7272480c9e70432914b8e55540d439) |
 | archive | `add_page("job_1", "https://pagescribe-scans.vercel.app/pages/hawkins.png", "f80b14c0d94385e9207ebcd64fd514b859fda7fd525c35e1d93c794394f, "John Hawkins, 8 February 1794")` |  | SUCCESS | page_2 | [0x53f71446…](https://explorer-studio.genlayer.com/tx/0x53f7144608d333cc18946199637043b2d429ef2070f29e383727aa705b514c60) |
+
+## MetaMask test
+
+A MetaMask test on the live app (pagescribe-bars26.vercel.app) on 1 December 2026 (UTC). One wallet acted as a client on its own new job and as a transcriber on the page the demo had left open. All 11 transactions are FINALIZED, and all of them executed with SUCCESS. Afterwards totals() (held 1.2 + owed 0.7 = 1.9 GEN) matched the contract's balance. Disputes, second readings, settling and payouts were not part of this test. Wallet: [`0x4F80B5c475fcEd34fc9A07FfCcF39E1Adc1406bf`](https://explorer-studio.genlayer.com/address/0x4F80B5c475fcEd34fc9A07FfCcF39E1Adc1406bf).
+
+| Call | GEN sent | Result | Transaction |
+|---|---|---|---|
+| `create_job("Letters on natural history", 1 GEN, 0.2 GEN, 0.1 GEN, 1440, 1440, 720)` |  | job_2 | [0x98d0b606…](https://explorer-studio.genlayer.com/tx/0x98d0b60672e13feba7718da21b87db6f40f20c0fecb6b92f53d3495b5fdfec53) |
+| `deposit()` | 1 | 1 GEN credited | [0x361fedc9…](https://explorer-studio.genlayer.com/tx/0x361fedc982772ec4be9e87661ae8d99d7ec9ffb5d8190c0c03bcc8e0c056ddec) |
+| `add_page("job_2", …/hawkins.png)` |  | page_3, with 1 GEN held | [0xc11f3bf3…](https://explorer-studio.genlayer.com/tx/0xc11f3bf3bf4c7437c3ec206add33646cbc50dd88f2fbd779683ebfe871e55414) |
+| `deposit()` | 1 | 1 GEN credited | [0x123d3dd4…](https://explorer-studio.genlayer.com/tx/0x123d3dd4c9476cf7c6c0037a2d3fb9e9d30bec8d1a93a0fbf70162347407a07d) |
+| `add_page("job_2", …/dimsdale.png)` |  | page_4, with 1 GEN held | [0x6863f8bc…](https://explorer-studio.genlayer.com/tx/0x6863f8bc594aeba7a3c2290b094f9981a23959738cac77f0d88a35934dd5369c) |
+| `remove_page("page_4")` |  | 1 GEN back in the client's credit | [0x06050225…](https://explorer-studio.genlayer.com/tx/0x0605022565821242be7bd76cb1641b2575105a858a2f4a7a81d54b05a79850ef) |
+| `withdraw()` |  | 1 GEN paid out to the caller | [0x40afdfd0…](https://explorer-studio.genlayer.com/tx/0x40afdfd0930546f5a113b9831fb26744d50fd6f2e95b1721b4651f3da10b4931) |
+| `deposit()` | 0.1 | 0.1 GEN credited | [0xfc213dd9…](https://explorer-studio.genlayer.com/tx/0xfc213dd92e999cc66271e626f24a2999014589612484304bb380ce7a4cc7a63e) |
+| `take("page_2")` |  | reserved, with a 0.1 GEN stake | [0x03647c5a…](https://explorer-studio.genlayer.com/tx/0x03647c5ab229a60f6760dfc7e83aa89126e9c45cb9705a521df610c7e56c105d) |
+| `submit("page_2", our text of the Hawkins letter)` |  | text stored | [0xffed8dff…](https://explorer-studio.genlayer.com/tx/0xffed8dff162f1bf786319e51ec37fa9de21256afb13de9215647165a8a921afa) |
+| `check("page_2", "")` |  | PASS, 97.7% of words matched, on the first check | [0x2f6d8790…](https://explorer-studio.genlayer.com/tx/0x2f6d8790a284e310ef9c85803b68ce35c648caaef1653583ccb672814e057b5a) |

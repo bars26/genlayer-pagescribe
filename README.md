@@ -52,15 +52,22 @@ with throwaway accounts and test GEN. Every contract call the script recorded is
 | Withdrawals | 1.24 GEN (transcriber) and 0.96 GEN (challenger), which leaves both with no credit |
 
 The contract's balance matched its books at all 7 checks. A third page, by John Hawkins, was left open for anyone to
-reserve. No model reading in this run came back "not seen" or without agreement. "Not seen" did happen in run 3, and
+reserve. It was used in the MetaMask test below. No model reading in this run came back "not seen" or without agreement. "Not seen" did happen in run 3, and
 one good run does not rule out either.
 
 The £280 text passed, as planned: the page check is too coarse to catch one wrong digit, so corrections exist. The three
 UNCLEAR results were not planned. Our script stopped after the third one because it made at most 3 checks per
 submission. We raised that to the contract's own limit of 5 and resumed the same run. We did not change the contract.
 
-Only this run used the final contract. The three earlier ones used older versions, and their records are in
-[docs/](docs): [run 1](docs/demo-run-1-short-periods.json) stopped because of the problem described in
+**MetaMask test.** We also tested the live app with MetaMask ([record](docs/ui-test.json)). One wallet created a job
+and added two pages, then removed one and withdrew its 1 GEN. The other, `page_3`, is still open for anyone to reserve.
+The same wallet then reserved the Hawkins page from the demo and submitted our text. It passed the first check with
+97.7%. All 11 transactions succeeded, and the books matched the contract's balance afterwards. Disputes, second
+readings and payouts have run live only from the script, not through MetaMask. Three calls have run only in the
+direct-mode tests: `settle` (applies a correction when no second reading was requested), `release` and `close_job`.
+
+Of our four scripted runs, only this one used the final contract. The three earlier ones used older versions, and their
+records are in [docs/](docs): [run 1](docs/demo-run-1-short-periods.json) stopped because of the problem described in
 [Why periods are minimums](#why-periods-are-minimums), [run 2](docs/demo-run-2-no-check-number.json) had no number on the
 images, and [run 3](docs/demo-run-3-exact-number.json) needed the exact number. In runs 2 and 3, none of the six £25
 claims won: four were rejected, and two were unclear.
