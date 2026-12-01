@@ -3,6 +3,8 @@
 **Escrowed pay for transcriptions of manuscript pages. GenLayer validators read the scan without seeing the submitted
 text, code compares the two, and anyone else can correct a fragment before the transcriber is paid.**
 
+**Try it:** [pagescribe-bars26.vercel.app](https://pagescribe-bars26.vercel.app) (GenLayer Studio, test GEN only)
+
 Archives have far more scanned handwriting than they can transcribe. A person or an AI can now produce a fluent text
 quickly, so the hard part is knowing whether it matches the page. Paying for it on trust puts all the risk on the client.
 Leaving the client to judge the work puts it on the transcriber. PageScribe settles both against the scan itself, and it
